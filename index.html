@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Bro</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* MATRIX BACKGROUND */
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* MAIN CONTAINER */
+
+        .message {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        /* MESSAGE CARD */
+
+        .message-content {
+            width: 100%;
+            max-width: 780px;
+            padding: 25px 35px;
+            text-align: center;
+
+            background: rgba(0, 0, 0, 0.82);
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            border-radius: 12px;
+
+            box-shadow:
+                0 0 30px rgba(0, 255, 65, 0.08),
+                inset 0 0 30px rgba(0, 255, 65, 0.03);
+
+            backdrop-filter: blur(5px);
+
+            animation: appear 2s ease forwards;
+        }
+
+        /* MAIN TITLE */
+
+        h1 {
+            color: #00ff66;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+
+            text-shadow:
+                0 0 10px #00ff66,
+                0 0 25px #00ff66,
+                0 0 50px #00ff44;
+
+            animation: glow 2s ease-in-out infinite alternate;
+
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        /* DIVIDER */
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: #00ff66;
+            margin: 18px auto;
+
+            box-shadow: 0 0 15px #00ff66;
+        }
+
+        /* MAIN MESSAGE */
+
+        .subtitle {
+            color: #c7ffd5;
+            font-size: clamp(0.85rem, 1.3vw, 1rem);
+            line-height: 1.65;
+
+            text-shadow:
+                0 0 10px rgba(0, 255, 102, 0.35);
+        }
+
+        /* BIBLE VERSES */
+
+        .verse {
+            display: block;
+            margin: 17px 0;
+
+            color: #00ff66;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+
+            font-weight: bold;
+            font-style: italic;
+            line-height: 1.5;
+
+            text-shadow: 0 0 15px #00ff66;
+        }
+
+        /* BLESSING */
+
+        .blessing {
+            margin-top: 15px;
+        }
+
+        /* NEXT LEVEL */
+
+        .next-level {
+            margin-top: 18px;
+
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: #c7ffd5;
+
+            line-height: 1.5;
+
+            text-shadow: 0 0 12px #00ff66;
+        }
+
+        .year {
+            color: #00ff66;
+            font-weight: bold;
+            font-size: 1.4em;
+
+            text-shadow: 0 0 20px #00ff66;
+        }
+
+        /* FINAL VERSE */
+
+        .final-verse {
+            display: block;
+            margin-top: 20px;
+            padding-top: 15px;
+
+            border-top: 1px solid rgba(0, 255, 102, 0.2);
+
+            color: #00ff66;
+            font-size: clamp(0.85rem, 1.4vw, 1rem);
+
+            font-weight: bold;
+            font-style: italic;
+            line-height: 1.6;
+
+            text-shadow: 0 0 15px #00ff66;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes glow {
+            from {
+                opacity: 0.8;
+                text-shadow: 0 0 10px #00ff66;
+            }
+
+            to {
+                opacity: 1;
+
+                text-shadow:
+                    0 0 15px #00ff66,
+                    0 0 35px #00ff66,
+                    0 0 60px #00ff44;
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SMALL LAPTOP SCREENS */
+
+        @media (max-height: 800px) and (min-width: 601px) {
+
+            .message-content {
+                padding: 18px 30px;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 5vw, 3.2rem);
+            }
+
+            .subtitle {
+                line-height: 1.4;
+            }
+
+            .divider {
+                margin: 12px auto;
+            }
+
+            .verse {
+                margin: 10px 0;
+            }
+
+            .blessing {
+                margin-top: 8px;
+            }
+
+            .next-level {
+                margin-top: 10px;
+            }
+
+            .final-verse {
+                margin-top: 12px;
+                padding-top: 10px;
+            }
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 600px) {
+
+            .message {
+                padding: 20px 12px;
+            }
+
+            .message-content {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+
+            .divider {
+                margin: 18px auto;
+            }
+
+            .verse {
+                margin: 18px 0;
+            }
+
+            .next-level {
+                font-size: 1.15rem;
+            }
+
+            .final-verse {
+                font-size: 0.85rem;
+                margin-top: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- MATRIX RAIN -->
+
+    <canvas id="matrix"></canvas>
+
+    <!-- BIRTHDAY MESSAGE -->
+
+    <main class="message">
+
+        <div class="message-content">
+
+            <h1>HAPPY BIRTHDAY BRO</h1>
+
+            <div class="divider"></div>
+
+            <div class="subtitle">
+
+                Happy birthday, brother!
+
+                May God bless you with health, wisdom, and peace.
+                I pray that each day draws you closer to Him,
+                and that you may see His hand and grace in every
+                step of your life.
+
+                Continue walking in faith, for God's plans for
+                you are greater than anything you could imagine.
+
+                <span class="verse">
+                    "Now faith is the substance of things hoped for,
+                    the evidence of things not seen."
+                    <br>
+                    — Hebrews 11:1
+                </span>
+
+                <div class="blessing">
+
+                    May you live to be 100, under the grace
+                    and blessing of God!
+
+                </div>
+
+                <div class="next-level">
+
+                    Next level is <span class="year">2027</span>
+
+                    <br>
+
+                    in Jesus' name. Amen!
+
+                </div>
+
+                <!-- ISAIAH 40:31 AT THE END -->
+
+                <span class="final-verse">
+
+                    "But those who hope in the Lord will renew
+                    their strength. They will soar on wings
+                    like eagles."
+
+                    <br>
+
+                    — Isaiah 40:31
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- MATRIX JAVASCRIPT -->
+
+    <script>
+
+        const canvas = document.getElementById("matrix");
+        const ctx = canvas.getContext("2d");
+
+        let width, height, columns, drops;
+
+        const characters = "0101011001011010010101";
+
+        function resize() {
+
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+
+            columns = Math.floor(width / 18);
+
+            drops = Array(columns).fill(1);
+
+        }
+
+        function draw() {
+
+            ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.font = "15px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+
+                const char = characters[
+                    Math.floor(Math.random() * characters.length)
+                ];
+
+                ctx.fillStyle = Math.random() > 0.95
+                    ? "#ffffff"
+                    : "#00ff41";
+
+                ctx.fillText(char, i * 18, drops[i] * 18);
+
+                if (
+                    drops[i] * 18 > height &&
+                    Math.random() > 0.975
+                ) {
+                    drops[i] = 0;
+                }
+
+                drops[i]++;
+
+            }
+
+        }
+
+        window.addEventListener("resize", resize);
+
+        resize();
+
+        setInterval(draw, 40);
+
+    </script>
+
+</body>
+
+</html>
